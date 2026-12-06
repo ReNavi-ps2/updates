@@ -1,4 +1,4 @@
-ReNavi system update 002-002-001 (2026-11-22)
+ReNavi system update 001-002-002 (2026-12-06)
 
 Please read before installing this update.
 
@@ -13,4 +13,4 @@ Source code, licenses and help: https://github.com/ReNavi-ps2/renavi
 Select "Agree" to install the update.
 
 What's new:
-Первый выпуск ReNavi: языковые пакеты, Neutrino, список серверов.
+Test update: changes only the version number. Nothing else is installed.
