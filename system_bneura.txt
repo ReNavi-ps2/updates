@@ -1,0 +1,16 @@
+ReNavi system update 002-002-001 (2026-11-22)
+
+Please read before installing this update.
+
+1. ReNavi is a free, non-commercial fan project. It is not affiliated with, endorsed or sponsored by Sony Interactive Entertainment. "PlayStation" and "PlayStation BB Navigator" are trademarks of their respective owners.
+2. The software is provided "as is", without warranty of any kind. You use it at your own risk; the authors are not liable for any damage or loss of data.
+3. ReNavi's own code is licensed under GPL-3.0. Third-party components keep their own licenses, listed in THIRD_PARTY.md.
+4. This update replaces system files on the hard disk drive.
+5. Do not turn off the power or disconnect the network until the update has finished.
+
+Source code, licenses and help: https://github.com/ReNavi-ps2/renavi
+
+Select "Agree" to install the update.
+
+What's new:
+Первый выпуск ReNavi: языковые пакеты, Neutrino, список серверов.
