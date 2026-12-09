@@ -1,4 +1,4 @@
-ReNavi system update 001-002-002 (2026-12-06)
+ReNavi system update 001-002-003 (2026-12-09)
 
 Please read before installing this update.
 
@@ -13,4 +13,20 @@ Source code, licenses and help: https://github.com/ReNavi-ps2/renavi
 Select "Agree" to install the update.
 
 What's new:
-Test update: changes only the version number. Nothing else is installed.
+- Replace netconf.so with open-bn build (connectivity check via google.com, cancel/MC fixes)
+- Skip initial network setup without eth0 (GameStar) and only prompt on MAC change
+- Update Linux kernel (USB virtual HDD boot, fast O(1) exFAT, GameStar SSD support)
+- Update OSDMBR binary and hotkeys (MMCE/USB virtual HDD + ATA fallback; Triangle: wLaunchELF, Square: HOSDMenu)
+- Launch HOSDMenu/OSD from Power and HOSDMenu menus directly via OSDMBR ($HOSDSYS, no PP.HDD needed)
+- Add OTA delivery for HOSDMenu (__system:/osdmenu/hosdmenu.elf)
+- Fix >2 GiB ISO scanning on MMCE/USB/ATA (64-bit stat) and case-insensitive CD/DVD folder support
+- Show game URI path in Game Info and simplify System Settings layout (left-aligned, no cubes)
+- Route hardware telemetry log by boot medium (MMCE when booted from MMCE, USB otherwise; disabled on Deckard USB)
+- Show update source (USB drive or network mirror) in update license dialog
+- PAL: boot logo screen 640x448 centred like the navigator (no logo fragment in the bottom-right corner)
+- Games and apps start when the system runs from a disk image on MMCE/USB, also on consoles without an HDD (OSDMBR gets the image path)
+- Reboot from a disk image restarts the navigator via PSBBN/BB_MMCE.ELF or BB_USB.ELF next to the image
+- Kernel update also refreshes __system:/p2lboot/BB.ELF and osdboot.elf
+- Disk image on MMCE: the update also refreshes PSBBN/BB_MMCE.ELF next to the image (BB_USB.ELF on USB: copy it from a PC)
+- Game Channel USB tab works when the system runs from a disk image on USB (drive read through the IOP)
+- Debug build: boot stages shown as screen colours (red, blue, green, yellow, black), then the kernel boot log until the splash
