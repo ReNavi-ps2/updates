@@ -1,4 +1,4 @@
-ReNavi system update 001-002-003 (2026-12-09)
+ReNavi system update 001-002-004 (2026-12-16)
 
 Please read before installing this update.
 
@@ -13,20 +13,21 @@ Source code, licenses and help: https://github.com/ReNavi-ps2/renavi
 Select "Agree" to install the update.
 
 What's new:
-- Replace netconf.so with open-bn build (connectivity check via google.com, cancel/MC fixes)
-- Skip initial network setup without eth0 (GameStar) and only prompt on MAC change
-- Update Linux kernel (USB virtual HDD boot, fast O(1) exFAT, GameStar SSD support)
-- Update OSDMBR binary and hotkeys (MMCE/USB virtual HDD + ATA fallback; Triangle: wLaunchELF, Square: HOSDMenu)
-- Launch HOSDMenu/OSD from Power and HOSDMenu menus directly via OSDMBR ($HOSDSYS, no PP.HDD needed)
-- Add OTA delivery for HOSDMenu (__system:/osdmenu/hosdmenu.elf)
-- Fix >2 GiB ISO scanning on MMCE/USB/ATA (64-bit stat) and case-insensitive CD/DVD folder support
-- Show game URI path in Game Info and simplify System Settings layout (left-aligned, no cubes)
-- Route hardware telemetry log by boot medium (MMCE when booted from MMCE, USB otherwise; disabled on Deckard USB)
-- Show update source (USB drive or network mirror) in update license dialog
-- PAL: boot logo screen 640x448 centred like the navigator (no logo fragment in the bottom-right corner)
-- Games and apps start when the system runs from a disk image on MMCE/USB, also on consoles without an HDD (OSDMBR gets the image path)
-- Reboot from a disk image restarts the navigator via PSBBN/BB_MMCE.ELF or BB_USB.ELF next to the image
-- Kernel update also refreshes __system:/p2lboot/BB.ELF and osdboot.elf
-- Disk image on MMCE: the update also refreshes PSBBN/BB_MMCE.ELF next to the image (BB_USB.ELF on USB: copy it from a PC)
-- Game Channel USB tab works when the system runs from a disk image on USB (drive read through the IOP)
-- Debug build: boot stages shown as screen colours (red, blue, green, yellow, black), then the kernel boot log until the splash
+- Faster navigator: first frame in ~0.6 s, main menu ~2 s after the splash, Game Channel opens up to 8x faster, less memory and swap use, smoother clouds at 60 fps
+- MX4SIO: the system can run from a disk image on an MX4SIO SD card (BB_MX4SIO.ELF); Game Channel shows an MX4SIO tab
+- MemCard PRO 2: disk images work on cards without 64-bit seek; games and apps launch from the image
+- Fat PS2 without a network adapter: boots from a USB/MMCE disk image (no more yellow screen); games and HOSDMenu launch too
+- HOSDMenu works when the system runs from a disk image (MMCE, USB, MX4SIO)
+- HDL games (installed with HDL Dump or PFS managers) launch through Neutrino
+- PS1 tab: Ember games on the USB drive the system boots from are listed
+- Video channel: progressive movies no longer hang on a black screen in 480p
+- DNAS titles with DNASBOOT2: netload.bin is written before launch
+- System Settings: new "Look" option (ReNavi / Classic); Classic uses the Sony splash and background already on the console
+- MMCE: no more freezes after a few minutes (card driver waits up to 5 s per file operation)
+- Restart from Linux (shell, desktop) goes through the MBR, also from MMCE/USB/MX4SIO disk images
+- Disk: Sony factory passwords in the system partition headers; the old PP.BB and PP.HDD launcher partitions are removed at the next boot
+- New boot splash; clock accepts dates up to 2037; language list shows ten rows; About shows the system version
+- Music channel module built from open-bn sources (CD ripping at 4x, unreadable blocks as silence, OpenMG retries, right-channel spectrum)
+- Network setup asks before reconnecting after the summary page
+- Kernel: SATA drives behind an IDE bridge use PIO; Deckard USB fixes; faster disk image reads
+- Debug build: boot stages are still shown as screen colours, then the kernel boot log until the splash
