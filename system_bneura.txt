@@ -1,4 +1,4 @@
-ReNavi system update 001-002-004 (2026-12-16)
+ReNavi system update 001-002-005 (2026-12-21)
 
 Please read before installing this update.
 
@@ -13,21 +13,5 @@ Source code, licenses and help: https://github.com/ReNavi-ps2/renavi
 Select "Agree" to install the update.
 
 What's new:
-- Faster navigator: first frame in ~0.6 s, main menu ~2 s after the splash, Game Channel opens up to 8x faster, less memory and swap use, smoother clouds at 60 fps
-- MX4SIO: the system can run from a disk image on an MX4SIO SD card (BB_MX4SIO.ELF); Game Channel shows an MX4SIO tab
-- MemCard PRO 2: disk images work on cards without 64-bit seek; games and apps launch from the image
-- Fat PS2 without a network adapter: boots from a USB/MMCE disk image (no more yellow screen); games and HOSDMenu launch too
-- HOSDMenu works when the system runs from a disk image (MMCE, USB, MX4SIO)
-- HDL games (installed with HDL Dump or PFS managers) launch through Neutrino
-- PS1 tab: Ember games on the USB drive the system boots from are listed
-- Video channel: progressive movies no longer hang on a black screen in 480p
-- DNAS titles with DNASBOOT2: netload.bin is written before launch
-- System Settings: new "Look" option (ReNavi / Classic); Classic uses the Sony splash and background already on the console
-- MMCE: no more freezes after a few minutes (card driver waits up to 5 s per file operation)
-- Restart from Linux (shell, desktop) goes through the MBR, also from MMCE/USB/MX4SIO disk images
-- Disk: Sony factory passwords in the system partition headers; the old PP.BB and PP.HDD launcher partitions are removed at the next boot
-- New boot splash; clock accepts dates up to 2037; language list shows ten rows; About shows the system version
-- Music channel module built from open-bn sources (CD ripping at 4x, unreadable blocks as silence, OpenMG retries, right-channel spectrum)
-- Network setup asks before reconnecting after the summary page
-- Kernel: SATA drives behind an IDE bridge use PIO; Deckard USB fixes; faster disk image reads
-- Debug build: boot stages are still shown as screen colours, then the kernel boot log until the splash
+- Fix game launch from USB, internal HDD exFAT, and MX4SIO (rebuild Neutrino bdm.irx with matching struct block_device ABI while keeping APA-Jail HDL support)
+- Update Neutrino to v1.9.0-beta5 (fixes random read hangs, compatibility mode flags -gc=, and game-specific issues)
